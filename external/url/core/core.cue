@@ -20,6 +20,10 @@ import "net"
 // HTTPS-only. Component types below are the values *without* the `?` / `#`
 // delimiters. This is not a URL parser: a string URL is not split into
 // #URLStruct automatically.
+//
+// Percent-encoding constructors (`#PercentEncode`, `#EncodeSegment`,
+// `#PathFromParts`, `#URLFromStruct`) are in encode.cue. They take
+// unencoded input; the string types below match already-encoded values.
 
 #URL: string & net.URL
 
@@ -84,13 +88,24 @@ _schemePattern:        "[A-Za-z][A-Za-z0-9+.-]*"
 #SegmentNZ: string & =~"^\(_pcharPattern)+$"
 
 // Path productions are several alternatives (abempty, absolute, rootless,
-// empty). Nominal; not a closed parser.
+// empty). Nominal; not a closed parser. Encoded form; unencoded parts
+// are `#PathParts`.
 #Path: string
 
+// Unencoded path segments. Each part is encoded with `#EncodeSegment`
+// before joining on `/`. A `/` in a part becomes `%2F`.
+#PathParts: [...string]
+
 // query / fragment = *( pchar / "/" / "?" ) — same grammar.
-// Values only: do not include the leading "?" or "#".
+// Values only: do not include the leading "?" or "#". Encoded form;
+// unencoded query fields are `#QueryMap`.
 #Query:    string & =~"^\(_queryFragmentPattern)$"
 #Fragment: string & =~"^\(_queryFragmentPattern)$"
+
+// Unencoded query fields. `#QueryFromMap` encodes names and values
+// (unreserved kept; `=` and `&` in a value become `%3D` / `%26`) and
+// joins as `k=v&k=v` with names sorted. Not form-urlencoded (`+`).
+#QueryMap: {[string]: string}
 
 // "Slug" is not an RFC 3986 term. A non-empty path segment of unreserved
 // characters (RFC 3986 §2.3: ALPHA / DIGIT / "-" / "." / "_" / "~"), which
@@ -98,15 +113,18 @@ _schemePattern:        "[A-Za-z][A-Za-z0-9+.-]*"
 #Slug: string & =~"^\(_unreservedPattern)+$"
 
 // Decomposed URI-reference. Optional fields omitted when absent.
-// Not parsed from #URL. Applications can generate a string from this.
+// Not parsed from #URL. `path` is unencoded parts; `query` is an
+// unencoded name/value map; `fragment` is an unencoded string (RFC
+// 3986 §3.5: media-type-defined, not path segments). `#URLFromStruct`
+// builds the encoded URL string.
 #URLStruct: {
 	scheme?:   #Scheme
 	userinfo?: #UserInfo
 	host?:     #Host
 	port?:     #Port
-	path?:     #Path
-	query?:    #Query
-	fragment?: #Fragment
+	path?:     #PathParts
+	query?:    #QueryMap
+	fragment?: string
 }
 
 // Decomposed URI: #URLStruct with a required scheme.
@@ -148,11 +166,11 @@ _examples: {
 	slugTilde:     #Slug & "~user"
 
 	urlStruct: #URLStruct & {
-		scheme:   "https"
-		host:     "example.com"
-		port:     "443"
-		path:     "/repo.git"
-		query:    "foo=1"
+		scheme: "https"
+		host:   "example.com"
+		port:   "443"
+		path: ["repo.git"]
+		query: {foo: "1"}
 		fragment: "bar"
 	}
 	uriStruct: #URIStruct & {
@@ -160,7 +178,8 @@ _examples: {
 		host:   "example.com"
 	}
 	relStruct: #URLStruct & {
-		path:  "../x"
-		query: "v=1"
+		path: ["..", "x"]
+		query: {v: "1"}
 	}
+	queryMap: #QueryMap & {foo: "1", bar: "a b"}
 }

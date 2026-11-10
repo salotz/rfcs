@@ -64,11 +64,11 @@ Other names considered: `salotz.info/scalar`, `salotz.info/data`, or three tiny 
 
 One module, [`url/`](url/), path `salotz.info/url`. Lexical types, not product identity (`yerk://…` stays in the consuming app).
 
-Decomposed forms use a `Struct` suffix (`#URLStruct`, `#AddressStruct`) so applications can generate strings from JSON-shaped records. String types stay unsuffixed (`#URL`, `#Address`).
+Decomposed forms use a `Struct` suffix (`#URLStruct`, `#AddressStruct`) so applications can generate strings from JSON-shaped records. `#URLStruct.path` is unencoded parts; `#URLFromStruct` builds the encoded string. String types stay unsuffixed (`#URL`, `#Address`).
 
 | Package | Import | Covers |
 |---------|--------|--------|
-| `core` | `salotz.info/url/core` | [RFC 3986](https://www.rfc-editor.org/rfc/rfc3986) URI/URL, components, slug, `#URLStruct` (CUE `net`) |
+| `core` | `salotz.info/url/core` | [RFC 3986](https://www.rfc-editor.org/rfc/rfc3986) URI/URL, components, slug, `#URLStruct` (path parts, query map), `#URLFromStruct` (CUE `net`); percent-encoding (`#PercentEncode`, `#EncodeSegment`, `#PathFromParts`, `#QueryFromMap`) |
 | `urn` | `salotz.info/url/urn` | [RFC 8141](https://www.rfc-editor.org/rfc/rfc8141) URN, UUID URN |
 | `email` | `salotz.info/url/email` | addr-spec / mailbox (RFC 5321/5322 subset, RFC 5233 plus-addressing) |
 | `common` | `salotz.info/url/common` | Well-known schemes: http(s), ssh, file, git, ftp(s), mailto ([RFC 6068](https://www.rfc-editor.org/rfc/rfc6068)), tel ([RFC 3966](https://www.rfc-editor.org/rfc/rfc3966)) |

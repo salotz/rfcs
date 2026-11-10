@@ -154,17 +154,18 @@ _examples: {
 	httpsStruct: #HTTPSURLStruct & {
 		scheme: "https"
 		host:   "github.com"
-		path:   "/salotz/yerk.git"
+		path: ["salotz", "yerk.git"]
 	}
 	sshStruct: #SSHURLStruct & {
 		scheme:   "ssh"
 		userinfo: "git"
 		host:     "github.com"
-		path:     "/salotz/yerk.git"
+		path: ["salotz", "yerk.git"]
 	}
 	fileStruct: #FileURLStruct & {
 		scheme: "file"
-		path:   "/home/salotz/src/yerk.git"
+		host:   ""
+		path: ["home", "salotz", "src", "yerk.git"]
 	}
 	mailtoStruct: #MailtoURLStruct & {
 		scheme: "mailto"
