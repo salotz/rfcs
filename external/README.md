@@ -50,6 +50,14 @@ Other names considered: `salotz.info/scalar`, `salotz.info/data`, or three tiny 
 | `datetime` | `salotz.info/std/datetime` | ISO 8601 date/time, RFC 3339 (`time.Time`), Unix time, ISO duration |
 | `encoding` | `salotz.info/std/encoding` | Hex, Base64/Base32 (RFC 4648), MD5/SHA-1/SHA-2 hex digests |
 
+## Network
+
+One module, [`network/`](network/), path `salotz.info/network`. Link-layer identifiers. Not IP (CUE `net`), not Linux interface names.
+
+| Package | Import | Covers |
+|---------|--------|--------|
+| `network` | `salotz.info/network` | 48-bit MAC / EUI-48 (RFC 7042). `#MACStruct` octets in, IETF/IEEE/Cisco/hex out. `#MAC` is lowercase colon form. |
+
 ## Media types, HTTP, SemVer
 
 | Spec | Path | Module |

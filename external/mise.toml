@@ -14,6 +14,7 @@ depends = [
 	"unix:vet",
 	"url:vet",
 	"git:vet",
+	"network:vet",
 	"keep-a-changelog:vet",
 	"prj-spec:vet",
 	"xdg-base-directory:vet",
@@ -29,6 +30,7 @@ depends = [
 	"unix:fmt",
 	"url:fmt",
 	"git:fmt",
+	"network:fmt",
 	"keep-a-changelog:fmt",
 	"prj-spec:fmt",
 	"xdg-base-directory:fmt",
@@ -92,6 +94,16 @@ run = "cue vet ./..."
 [tasks."url:fmt"]
 description = "Format salotz.info/url"
 dir = "url"
+run = "cue fmt ./..."
+
+[tasks."network:vet"]
+description = "Vet salotz.info/network"
+dir = "network"
+run = "cue vet ./..."
+
+[tasks."network:fmt"]
+description = "Format salotz.info/network"
+dir = "network"
 run = "cue fmt ./..."
 
 [tasks."git:vet"]
