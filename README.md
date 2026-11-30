@@ -379,9 +379,6 @@ Proposal: [rfcs/salotz.037_denote-asset/README.md](rfcs/salotz.037_denote-asset/
 
 Executive Summary:
 
-> Attach extra files to a Denote note without giving every leaf its own
-> note identity. A sibling sidecar is named with the parent identifier.
-> File assets keep a Denote file name. A directory asset is one identity
-> whose on-disk form is a directory: type lives in required `_meta.toml`.
-> Two interiors: a collection bag (`N.ext`) and an untyped folder.
+> Extension to Denote supporting attachments to notes via sidecar folders
+> and support for directory based assets.
 
