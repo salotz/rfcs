@@ -1,0 +1,10 @@
+[tools]
+cue = "0.17.1"
+
+[tasks.vet]
+description = "Vet specifications.freedesktop.org/basedir"
+run = "cue vet ./..."
+
+[tasks.fmt]
+description = "Format specifications.freedesktop.org/basedir"
+run = "cue fmt ./..."

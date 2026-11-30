@@ -1,0 +1,10 @@
+[tools]
+cue = "0.17.1"
+
+[tasks.vet]
+description = "Vet salotz.info/git"
+run = "cue vet ./..."
+
+[tasks.fmt]
+description = "Format salotz.info/git"
+run = "cue fmt ./..."

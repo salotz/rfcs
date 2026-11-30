@@ -12,6 +12,12 @@ re-encoding the same types.
 |----------------------------------------------------------------|-----------------------------------------------------------|---------------------------------------|
 | [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) | [keep-a-changelog/1.1.0](keep-a-changelog/1.1.0/) | `keepachangelog.com/keep-a-changelog` |
 
+## Notes
+
+| Spec | Path | Module |
+|------|------|--------|
+| [Denote](https://protesilaos.com/emacs/denote) (filename + mirrored front matter) | [denote](denote/) | `protesilaos.com/denote` |
+
 ## Directories
 
 | Spec | Path | Module |
@@ -102,11 +108,12 @@ One module, [`git/`](git/), path `salotz.info/git`.
 
 ## Check
 
-CUE `0.17.1` is pinned in [`mise.toml`](mise.toml). Each module has `*:vet` / `*:fmt` so it can move to its own repository.
+Each module is a mini project: CUE `0.17.1` is pinned in that folder's `mise.toml` (next to `cue.mod/`).
+`prj-spec` and `xdg-base-directory` pin under their `schemas/` module root.
 
 ```sh
+cd unix          # or mime, denote, …
 mise install
 mise run vet
 mise run fmt
-mise run unix:vet
 ```

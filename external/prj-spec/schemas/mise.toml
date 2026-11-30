@@ -1,0 +1,10 @@
+[tools]
+cue = "0.17.1"
+
+[tasks.vet]
+description = "Vet github.com/numtide/prj-spec"
+run = "cue vet ./..."
+
+[tasks.fmt]
+description = "Format github.com/numtide/prj-spec"
+run = "cue fmt ./..."

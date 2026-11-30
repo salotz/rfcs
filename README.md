@@ -369,3 +369,19 @@ Executive Summary:
 > directory** on host-associated storage from a logical **resource
 > directory** that applications use, so data from multiple mounted
 > filesystems can be merged without rewriting application paths.
+
+### 037: Denote Assets {#rfc-037}
+
+- nexp :: `salotz.037_denote-asset`
+- status :: DRAFT
+
+Proposal: [rfcs/salotz.037_denote-asset/README.md](rfcs/salotz.037_denote-asset/README.md)
+
+Executive Summary:
+
+> Attach extra files to a Denote note without giving every leaf its own
+> note identity. A sibling sidecar is named with the parent identifier.
+> File assets keep a Denote file name. A directory asset is one identity
+> whose on-disk form is a directory: type lives in required `_meta.toml`.
+> Two interiors: a collection bag (`N.ext`) and an untyped folder.
+

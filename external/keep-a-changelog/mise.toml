@@ -1,0 +1,10 @@
+[tools]
+cue = "0.17.1"
+
+[tasks.vet]
+description = "Vet keepachangelog.com/keep-a-changelog"
+run = "cue vet ./..."
+
+[tasks.fmt]
+description = "Format keepachangelog.com/keep-a-changelog"
+run = "cue fmt ./..."

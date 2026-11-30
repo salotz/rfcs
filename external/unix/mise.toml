@@ -1,0 +1,10 @@
+[tools]
+cue = "0.17.1"
+
+[tasks.vet]
+description = "Vet salotz.info/unix"
+run = "cue vet ./..."
+
+[tasks.fmt]
+description = "Format salotz.info/unix"
+run = "cue fmt ./..."
