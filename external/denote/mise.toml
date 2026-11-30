@@ -1,0 +1,10 @@
+[tools]
+cue = "0.17.1"
+
+[tasks.vet]
+description = "Vet protesilaos.com/denote"
+run = "cue vet ./..."
+
+[tasks.fmt]
+description = "Format protesilaos.com/denote"
+run = "cue fmt ./..."

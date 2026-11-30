@@ -16,7 +16,7 @@ re-encoding the same types.
 
 | Spec | Path | Module |
 |------|------|--------|
-| [Denote](https://protesilaos.com/emacs/denote) (filename + mirrored front matter) | [denote](denote/) | `protesilaos.com/denote` |
+| [Denote](https://protesilaos.com/emacs/denote) (filename + canonical metadata) | [denote](denote/) | `protesilaos.com/denote` |
 
 ## Directories
 
