@@ -382,3 +382,14 @@ Executive Summary:
 > Extension to Denote supporting attachments to notes via sidecar folders
 > and support for directory based assets.
 
+### 038: Key Chords {#rfc-038}
+
+- nexp :: `salotz.038_key-chords`
+- status :: DRAFT
+
+Proposal: [rfcs/salotz.038_key-chords/README.md](rfcs/salotz.038_key-chords/README.md)
+
+Executive Summary:
+
+> Canonical representation for key presses in schemas and documentation.
+
