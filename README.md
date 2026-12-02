@@ -370,6 +370,19 @@ Executive Summary:
 > directory** that applications use, so data from multiple mounted
 > filesystems can be merged without rewriting application paths.
 
+### 036: Forge Issue Labels {#rfc-036}
+
+- nexp :: `salotz.036_forge-issue-labels`
+- status :: DRAFT
+
+Proposal: [rfcs/salotz.036_forge-issue-labels/README.md](rfcs/salotz.036_forge-issue-labels/README.md)
+
+Executive Summary:
+
+> A small, opt-in vocabulary for labels on public forge issues and pull
+> requests. Labels are grouped into independent axes (kind, impact, area,
+> intake, disposition).
+
 ### 037: Denote Assets {#rfc-037}
 
 - nexp :: `salotz.037_denote-asset`
@@ -392,4 +405,3 @@ Proposal: [rfcs/salotz.038_key-chords/README.md](rfcs/salotz.038_key-chords/READ
 Executive Summary:
 
 > Canonical representation for key presses in schemas and documentation.
-
