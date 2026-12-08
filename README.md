@@ -405,3 +405,17 @@ Proposal: [rfcs/salotz.038_key-chords/README.md](rfcs/salotz.038_key-chords/READ
 Executive Summary:
 
 > Canonical representation for key presses in schemas and documentation.
+
+### 039: Schema Versioning {#rfc-039}
+
+- nexp :: `salotz.039_schema-versioning`
+- status :: DRAFT
+
+Proposal: [rfcs/salotz.039_schema-versioning/README.md](rfcs/salotz.039_schema-versioning/README.md)
+
+Executive Summary:
+
+> Version strings for machine-readable documents and API resources
+> (`group/v1alpha1`), distinct from product Growth Versioning (RFC 002)
+> and from CUE/Go module majors. Defines alpha, beta, and stable
+> generations, when to bump, and CUE types for the wire form.
