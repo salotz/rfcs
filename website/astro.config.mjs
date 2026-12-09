@@ -3,12 +3,11 @@
 import markdoc from '@astrojs/markdoc';
 import { defineConfig } from 'astro/config';
 
-// Local mockup and a future GitHub Pages project site share this config.
-// Do not set `base` while previewing on loopback (it would prefix every
-// asset). If this later ships at https://salotz.github.io/rfcs/, add
-// `base: '/rfcs'` and `trailingSlash: 'always'` together.
+// Production is GitHub Pages at https://rfcs.salotz.info (see contributing/deploy.md).
+// Do not set `base`: the custom domain is served at `/`, and loopback preview
+// uses the same root. A github.io project URL would need `base: '/rfcs'`.
 export default defineConfig({
-	site: 'https://salotz.github.io',
+	site: 'https://rfcs.salotz.info',
 	trailingSlash: 'always',
 	integrations: [markdoc()],
 });

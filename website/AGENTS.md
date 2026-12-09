@@ -6,6 +6,7 @@ Astro site in this directory. Homepage intro is Markdoc in `src/content/pages/`.
 
 - [README.md](./README.md): human hub
 - [contributing/development.md](contributing/development.md): bootstrap → mise → npm → preview
+- [contributing/deploy.md](contributing/deploy.md): GitHub Pages + Gandi DNS
 
 ## Tooling entrypoints
 

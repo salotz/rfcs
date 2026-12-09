@@ -37,5 +37,6 @@ spelling/grammar).
 
 ## Website
 
-The catalog mockup lives in [website/](../website/).
-See [website/contributing/development.md](../website/contributing/development.md).
+The catalog site lives in [website/](../website/).
+See [website/contributing/development.md](../website/contributing/development.md)
+and [website/contributing/deploy.md](../website/contributing/deploy.md).

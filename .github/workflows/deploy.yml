@@ -1,0 +1,45 @@
+# Build the Astro catalog in website/ and publish it to GitHub Pages.
+# Operator steps (Pages source, custom domain, DNS): website/contributing/deploy.md
+
+name: Deploy website
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Install, build, and upload
+        uses: withastro/action@v6
+        with:
+          # Catalog lives in website/; RFC markdown is loaded from ../rfcs/.
+          path: ./website
+          # Keep in the same major as website/mise.toml (node = "24.20.0").
+          node-version: 24
+        env:
+          ASTRO_TELEMETRY_DISABLED: "1"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

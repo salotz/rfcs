@@ -37,6 +37,11 @@ Foreground `dev` / `preview` stay on 61020.
 
 Do not enable Pitchfork shell auto-start. Agents do not start the daemon unless asked; they verify with `mise run build`. Prefer `mise run up` / `down` over raw `pitchfork` commands.
 
+## Deploy
+
+Production is GitHub Pages at [https://rfcs.salotz.info](https://rfcs.salotz.info).
+See [deploy.md](./deploy.md) for the workflow, repo Pages settings, and Gandi DNS.
+
 ## Layout
 
 | Path | Role |
