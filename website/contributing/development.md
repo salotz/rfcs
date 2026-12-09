@@ -39,7 +39,7 @@ Do not enable Pitchfork shell auto-start. Agents do not start the daemon unless 
 
 ## Deploy
 
-Production is GitHub Pages at [https://rfcs.salotz.info](https://rfcs.salotz.info).
+Production is GitHub Pages at [https://standards.salotz.info](https://standards.salotz.info).
 See [deploy.md](./deploy.md) for the workflow, repo Pages settings, and Gandi DNS.
 
 ## Layout

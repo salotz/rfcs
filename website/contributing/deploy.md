@@ -3,7 +3,7 @@
 The catalog is a static Astro build of [`website/`](../), published with
 GitHub Pages from GitHub Actions.
 
-Production URL: [https://rfcs.salotz.info](https://rfcs.salotz.info)
+Production URL: [https://standards.salotz.info](https://standards.salotz.info)
 
 The personal homepage already occupies the apex
 ([https://salotz.info](https://salotz.info)). This site uses a **subdomain**
@@ -26,7 +26,7 @@ the domain attached to this repo, leaves the name open to takeover.
 1. Push `master` so the workflow file is on GitHub.
 2. Open [salotz/rfcs → Settings → Pages](https://github.com/salotz/rfcs/settings/pages).
 3. **Source:** GitHub Actions (not “Deploy from a branch”).
-4. **Custom domain:** `rfcs.salotz.info` → Save.
+4. **Custom domain:** `standards.salotz.info` → Save.
    GitHub may warn until DNS exists; that is expected.
 5. After DNS answers (below), tick **Enforce HTTPS**. The certificate can
    take up to 24 hours the first time.
@@ -52,11 +52,11 @@ Add **one** record:
 
 | Type | Name | Value | TTL |
 | --- | --- | --- | --- |
-| `CNAME` | `rfcs` | `salotz.github.io.` | default (10800 is fine) |
+| `CNAME` | `standards` | `salotz.github.io.` | default (10800 is fine) |
 
 Notes:
 
-- Name is only the subdomain label (`rfcs`), not `rfcs.salotz.info`.
+- Name is only the subdomain label (`standards`), not `standards.salotz.info`.
 - Target is `salotz.github.io` (with a trailing dot if Gandi asks). **Not**
   `salotz.github.io/rfcs` and **not** the `*.pages.github.io` host shown in
   the repo Pages settings.
@@ -74,7 +74,7 @@ together.
 DNS can take a few minutes to a few hours (Gandi TTLs here are 3 hours).
 
 ```sh
-dig rfcs.salotz.info +nostats +nocomments +nocmd
+dig standards.salotz.info +nostats +nocomments +nocmd
 ```
 
 You want a `CNAME` to `salotz.github.io`, then GitHub Pages `A` records.
@@ -82,7 +82,7 @@ You want a `CNAME` to `salotz.github.io`, then GitHub Pages `A` records.
 Then:
 
 ```sh
-curl -sI https://rfcs.salotz.info/
+curl -sI https://standards.salotz.info/
 ```
 
 Expect `200` and `server: GitHub.com`. Until HTTPS is ready, `http://` may
@@ -90,7 +90,7 @@ work first.
 
 ## After it is live
 
-- Catalog URL: [https://rfcs.salotz.info](https://rfcs.salotz.info)
+- Catalog URL: [https://standards.salotz.info](https://standards.salotz.info)
 - GitHub will redirect `https://salotz.github.io/rfcs/` to the custom domain
   once the domain is attached.
 - Local preview is unchanged: from `website/`, `mise run dev` on

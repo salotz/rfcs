@@ -1,7 +1,7 @@
 # RFC website
 
 Astro catalog of the [salotz RFCs](https://github.com/salotz/rfcs).
-Production: [https://rfcs.salotz.info](https://rfcs.salotz.info).
+Production: [https://standards.salotz.info](https://standards.salotz.info).
 
 The homepage intro is Markdoc in [`src/content/pages/home.mdoc`](src/content/pages/home.mdoc).
 Proposal pages are built from [rfcs/](../rfcs/).
