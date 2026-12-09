@@ -4,6 +4,76 @@ import { LINKS } from '../consts';
 
 export interface MarkdownContext {
 	nexp?: string;
+	/** Catalog RFC numbers without leading zeros (`39`) → nexp. */
+	rfcByNumber?: Map<string, string>;
+	/** Parse as inline markdown (no wrapping `<p>`). */
+	inline?: boolean;
+}
+
+function splitKeep(source: string, pattern: RegExp): { text: string; protect: boolean }[] {
+	const parts: { text: string; protect: boolean }[] = [];
+	const re = new RegExp(
+		pattern.source,
+		pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`,
+	);
+	let last = 0;
+	for (const match of source.matchAll(re)) {
+		const index = match.index ?? 0;
+		if (index > last) {
+			parts.push({ text: source.slice(last, index), protect: false });
+		}
+		parts.push({ text: match[0], protect: true });
+		last = index + match[0].length;
+	}
+	if (last < source.length) {
+		parts.push({ text: source.slice(last), protect: false });
+	}
+	return parts;
+}
+
+function mapUnprotected(source: string, transform: (text: string) => string): string {
+	const fences = splitKeep(source, /```[\s\S]*?```/);
+	return fences
+		.map((part) => {
+			if (part.protect) {
+				return part.text;
+			}
+			const codes = splitKeep(part.text, /`[^`\n]+`/);
+			return codes
+				.map((code) => {
+					if (code.protect) {
+						return code.text;
+					}
+					const links = splitKeep(
+						code.text,
+						/!\[[^\]]*\]\([^)]*\)|\[[^\]]*\]\([^)]*\)/,
+					);
+					return links
+						.map((link) => (link.protect ? link.text : transform(link.text)))
+						.join('');
+				})
+				.join('');
+		})
+		.join('');
+}
+
+/** Turn prose `RFC 39` / `RFC 039` into site links when the number is in the catalog. */
+export function autolinkRfcMentions(
+	source: string,
+	rfcByNumber: Map<string, string>,
+): string {
+	if (rfcByNumber.size === 0) {
+		return source;
+	}
+	return mapUnprotected(source, (text) =>
+		text.replace(/\bRFC\s+(0*[0-9]+)\b/g, (full, digits: string) => {
+			const nexp = rfcByNumber.get(String(Number.parseInt(digits, 10)));
+			if (!nexp) {
+				return full;
+			}
+			return `[${full}](/rfcs/${nexp}/)`;
+		}),
+	);
 }
 
 function rewriteHref(href: string, ctx: MarkdownContext): string {
@@ -12,7 +82,8 @@ function rewriteHref(href: string, ctx: MarkdownContext): string {
 		href.startsWith('http://') ||
 		href.startsWith('https://') ||
 		href.startsWith('mailto:') ||
-		href.startsWith('#')
+		href.startsWith('#') ||
+		href.startsWith('/')
 	) {
 		return href;
 	}
@@ -84,9 +155,19 @@ export function renderMarkdown(source: string, ctx: MarkdownContext = {}): strin
 		return `<a href="${escapeHtml(next)}"${titleAttr}${rel}>${inner}</a>`;
 	};
 
-	return marked.parse(source, {
-		async: false,
+	const withCitations = ctx.rfcByNumber
+		? autolinkRfcMentions(source, ctx.rfcByNumber)
+		: source;
+
+	const options = {
+		async: false as const,
 		gfm: true,
 		renderer,
-	}) as string;
+	};
+
+	if (ctx.inline) {
+		return marked.parseInline(withCitations, options) as string;
+	}
+
+	return marked.parse(withCitations, options) as string;
 }

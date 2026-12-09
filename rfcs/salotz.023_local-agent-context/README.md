@@ -1,8 +1,11 @@
-# Local Agent Context
+---
+nexp: salotz.023_local-agent-context
+title: "Local Agent Context"
+status: draft
+summary: "Provides a standard for specifying local AI agent context injection. Includes standardization of Linux-style home directories, bootloading guidance for tools, `xagents` placement under XDG/XDGX paths for agent-derived resources, and mechanisms for local overrides of git repo context (`.agents.local`)."
+---
 
-- nexp :: `salotz.023_local-agent-context`
-- long name :: Local Agent Context
-- executive summary :: Provides a standard for specifying local AI agent context injection. Includes standardization of Linux-style home directories, bootloading guidance for tools, `xagents` placement under XDG/XDGX paths for agent-derived resources, and mechanisms for local overrides of git repo context (`.agents.local`).
+# Local Agent Context
 
 ## Goals
 

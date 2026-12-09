@@ -1,8 +1,10 @@
 ---
+import CopyNexp from '../../components/CopyNexp.astro';
 import Site from '../../layouts/Site.astro';
 import {
 	loadRfcBundles,
 	neighbors,
+	rfcNumberToNexp,
 	sourceUrl,
 	stripLeadingH1,
 	treeUrl,
@@ -28,7 +30,15 @@ interface Props {
 }
 
 const { bundle, page } = Astro.props;
-const html = renderMarkdown(stripLeadingH1(page.body), { nexp: page.nexp });
+const rfcByNumber = rfcNumberToNexp();
+const html = renderMarkdown(stripLeadingH1(page.body), {
+	nexp: page.nexp,
+	rfcByNumber,
+});
+const summaryHtml =
+	page.isReadme && bundle.index.summary
+		? renderMarkdown(bundle.index.summary, { rfcByNumber })
+		: '';
 const { prev, next } = neighbors(page.nexp);
 const description = bundle.index.summary || bundle.index.title;
 const heading = page.isReadme
@@ -84,8 +94,18 @@ const related = bundle.pages.filter((item) => !item.isReadme);
 			<h1>{heading}</h1>
 			<div class="doc-meta">
 				<span class="status">{bundle.index.status}</span>
-				<span>{page.sourcePath}</span>
+				<span class="doc-nexp">
+					<CopyNexp nexp={bundle.index.nexp} />
+				</span>
 			</div>
+			{
+				summaryHtml && (
+					<section class="doc-summary">
+						<p class="doc-summary-label">Summary</p>
+						<div class="doc-summary-body" set:html={summaryHtml} />
+					</section>
+				)
+			}
 			<div class="prose" set:html={html} />
 			<nav class="doc-nav">
 				{

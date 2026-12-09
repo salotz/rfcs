@@ -1,26 +1,11 @@
+---
+nexp: salotz.032_env-value-types
+title: "Environment Variable Value Types"
+status: draft
+summary: "Defines a small type system and value grammar for environment variable strings. Normative type names are `boolean`, `enum`, `string`, `null`, and composite `nullable-enum`. Missing means absent or empty string (not typed null). Each variable has a single value policy (`silent` | `warn` | `strict` | `required`, default `warn`) plus a default when not required. Covers token matching, invalid-value handling, and a documentation table pattern (name, type, policy, default, canonical values, aliases). Machine-readable registry fields for those columns live in RFC 031. Name form stays in RFC 027."
+---
+
 # Environment Variable Value Types
-
-- nexp :: `salotz.032_env-value-types`
-- long name :: Environment Variable Value Types
-- executive summary ::
-Defines a small **type system** and **value grammar** for environment
-variable strings.
-Normative type names are **`boolean`**, **`enum`**, **`string`**,
-**`null`**, and the composite **`nullable-enum`** (enum or typed null;
-not general algebraic unions).
-On the wire, a value is **missing** (absent or empty string) or **set**
-(non-empty body).
-Empty means **explicit missing**, not typed `null`.
-Each variable carries a single **value policy**—`silent`, `warn`,
-`strict`, or `required` (default **`warn`**)—that covers missing and
-invalid handling together; non-`required` variables also declare a
-**default**.
-Also covers token matching, reporting, and how to document variables in
-technical docs.
-Value-side counterpart to name form in
-[RFC 027](../salotz.027_env-nexps/README.md).
-Stand-alone: does not prescribe which control variables to honor.
-
 
 ## Motivation
 
@@ -732,4 +717,3 @@ CUE encodings of type names, policies, and tokens are in
   documentation table pattern; empty-as-data left app-specific;
   presence-only counterexample with no-color.org / force-color.org
   citations; stand-alone. Ready for leaf RFCs to cite.
-

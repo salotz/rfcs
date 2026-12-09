@@ -1,8 +1,11 @@
-# 039: Schema versioning
+---
+nexp: salotz.039_schema-versioning
+title: "Schema Versioning"
+status: draft
+summary: "Version strings for machine-readable documents and API resources (`group/v1alpha1`), distinct from product Growth Versioning (RFC 002) and from CUE/Go module majors. Defines alpha, beta, and stable generations, when to bump, and CUE types for the wire form."
+---
 
-- nexp :: `salotz.039_schema-versioning`
-- long name :: Schema Versioning
-- executive summary :: Standard for defining and evolving schema versions. Defines alpha, beta, and stable generations, when to bump, and CUE types for the wire form.
+# 039: Schema versioning
 
 ## Motivation
 
@@ -269,4 +272,3 @@ The string shape matches Kubernetes API versions (`group/version`, `v1alpha1`).
 This RFC does not adopt Kubernetes deprecation policy, feature gates, or storage versions.
 
 Core Kubernetes `apiVersion: v1` (no group) is out of scope.
-

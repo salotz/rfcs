@@ -1,23 +1,25 @@
 ---
+import { getEntry, render } from 'astro:content';
 import RfcList from '../components/RfcList.astro';
 import Site from '../layouts/Site.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import { loadRfcBundles, repoIntroMarkdown } from '../lib/catalog';
-import { renderMarkdown } from '../lib/markdown';
-import { LINKS } from '../consts';
+import { SITE_DESCRIPTION, SITE_TITLE, LINKS } from '../consts';
+import { loadRfcBundles } from '../lib/catalog';
 
-const introHtml = renderMarkdown(repoIntroMarkdown());
+const home = await getEntry('pages', 'home');
+if (!home) {
+	throw new Error('missing Markdoc entry pages/home');
+}
+const { Content: HomeContent } = await render(home);
 const entries = loadRfcBundles().map((bundle) => bundle.index);
 ---
 
 <Site title={SITE_TITLE} description={SITE_DESCRIPTION}>
 	<section class="hero">
 		<div class="wrap">
-			<p class="kicker">Request for comments</p>
-			<h1>Semi-standards for people and agents.</h1>
-			<p class="lede">
-				Numbered, titled proposals you may opt into. The existence of an RFC is
-				not a requirement to adopt it.
+			<p class="kicker">RFCs and CUE Schemas</p>
+			<h1>Mini-Standards</h1>
+		  <p class="lede">
+            A collection of mini-standards that formalize everyday software design patterns
 			</p>
 			<div class="cta">
 				<a class="btn btn-primary" href="/rfcs/">Browse the catalog</a>
@@ -28,7 +30,9 @@ const entries = loadRfcBundles().map((bundle) => bundle.index);
 
 	<section class="section">
 		<div class="wrap">
-			<div class="prose" set:html={introHtml} />
+			<div class="prose">
+				<HomeContent />
+			</div>
 		</div>
 	</section>
 

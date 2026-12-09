@@ -1,5 +1,8 @@
 ---
+import CopyNexp from './CopyNexp.astro';
 import type { RfcIndexEntry } from '../lib/catalog';
+import { rfcNumberToNexp } from '../lib/catalog';
+import { renderMarkdown } from '../lib/markdown';
 
 interface Props {
 	entries: RfcIndexEntry[];
@@ -7,6 +10,7 @@ interface Props {
 }
 
 const { entries, filterable = false } = Astro.props;
+const rfcByNumber = rfcNumberToNexp();
 ---
 
 {
@@ -27,21 +31,39 @@ const { entries, filterable = false } = Astro.props;
 
 <ol class="rfc-list" id="rfc-list">
 	{
-		entries.map((entry) => (
-			<li
-				data-haystack={`${entry.number} ${entry.title} ${entry.nexp} ${entry.status}`.toLowerCase()}
-			>
-				<a class="rfc-row" href={`/rfcs/${entry.nexp}/`}>
-					<span class="rfc-num">{entry.number}</span>
-					<span>
-						<p class="rfc-title">{entry.title}</p>
-						<p class="rfc-nexp">{entry.nexp}</p>
-						{entry.summary && <p class="rfc-summary">{entry.summary}</p>}
-					</span>
-					<span class="status">{entry.status}</span>
-				</a>
-			</li>
-		))
+		entries.map((entry) => {
+			const href = `/rfcs/${entry.nexp}/`;
+			const summaryHtml = entry.summary
+				? renderMarkdown(entry.summary, { rfcByNumber, inline: true })
+				: '';
+			return (
+				<li
+					data-haystack={`${entry.number} ${entry.title} ${entry.nexp} ${entry.status}`.toLowerCase()}
+				>
+					<div class="rfc-row">
+						<a class="rfc-num" href={href}>
+							{entry.number}
+						</a>
+						<span>
+							<p class="rfc-title">
+								<a href={href}>{entry.title}</a>
+							</p>
+							<p class="rfc-nexp">
+								<CopyNexp nexp={entry.nexp} />
+							</p>
+							{
+								summaryHtml && (
+									<p class="rfc-summary" set:html={summaryHtml} />
+								)
+							}
+						</span>
+						<a class="status" href={href}>
+							{entry.status}
+						</a>
+					</div>
+				</li>
+			);
+		})
 	}
 </ol>
 

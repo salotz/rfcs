@@ -39,9 +39,9 @@ Proposal: [rfcs/salotz.003_rfc-specs/README.md](rfcs/salotz.003_rfc-specs/README
 
 Executive Summary:
 
-> Specifications for the required information for an RFC (nexp, long
-> name, executive summary) and how to name/format proposals. This is
-> the meta-specification for the RFC process itself.
+> Meta-specification for this RFC collection: YAML frontmatter
+> (nexp, title, status, summary), how to name proposals, and how
+> RFCs cite each other without filesystem paths.
 
 ### 004: Name Expressions (nexps) {#rfc-004}
 

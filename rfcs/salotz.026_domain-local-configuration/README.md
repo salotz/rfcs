@@ -1,8 +1,11 @@
-# Domain Local Configuration
+---
+nexp: salotz.026_domain-local-configuration
+title: "Domain Local Configuration"
+status: draft
+summary: "Provides a standard mechanism for host-local, domain-scoped configuration using a `.local` directory alongside project trees (e.g. `~/tree/<domain>/...`). Enables sharing configuration across git worktrees or sub-projects without duplication. Complements tools like direnv for managing per-directory overrides that are intentionally not committed to remote repositories."
+---
 
-- nexp :: `salotz.026_domain-local-configuration`
-- long name :: Domain Local Configuration
-- executive summary :: Provides a standard mechanism for host-local, domain-scoped configuration using a `.local` directory alongside project trees (e.g. `~/tree/<domain>/...`). Enables sharing configuration across git worktrees or sub-projects without duplication. Complements tools like direnv for managing per-directory overrides that are intentionally not committed to remote repositories.
+# Domain Local Configuration
 
 This RFC builds on concepts in [RFC 25](../salotz.025_host-domain-organization), but is not strictly dependent on it.
 

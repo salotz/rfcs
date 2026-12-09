@@ -1,8 +1,11 @@
-# AI Coding Repository Structures
+---
+nexp: salotz.022_ai-coding-structure
+title: "AI Coding Repository Structures"
+status: draft
+summary: "Provides a standard for structuring repositories to make them useful for AI-enhanced coding. Includes standard naming and schemas for folders, filenames, and content of those files. The goal is to provide useful, incremental context for LLMs that are built up for a specific coding repository. Companion to RFC 23 for host-local context and overrides."
+---
 
-- nexp :: `salotz.022_ai-coding-structure`
-- long name :: AI Coding Repository Structures
-- executive summary :: Provides a standard for structuring repositories to make them useful for AI-enhanced coding. Includes standard naming and schemas for folders, filenames, and content of those files. The goal is to provide useful, incremental context for LLMs that are built up for a specific coding repository. Companion to RFC 23 for host-local context and overrides.
+# AI Coding Repository Structures
 
 ## Goals
 

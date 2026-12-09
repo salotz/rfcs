@@ -1,9 +1,11 @@
+---
+nexp: salotz.017_bunker
+title: "Bunker: User De-Militarized Zone"
+status: draft
+summary: "Introduces the concept of a `bunker` directory for user-only data in $HOME (e.g. `.$USER` or `.$USER.d`). Provides a safe space for customization and configuration that will not be touched by other programs."
+---
 
 # 017: Bunker: User De-Militarized Zone
-
-- nexp :: `salotz.017_bunker`
-- long name :: Bunker: User De-Militarized Zone
-- executive summary :: Introduces the concept of a `bunker` directory for user-only data in $HOME (e.g. `.$USER` or `.$USER.d`). Provides a safe space for customization and configuration that will not be touched by other programs.
 
 ## Description
 

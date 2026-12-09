@@ -1,8 +1,11 @@
-# 038: Key chords
+---
+nexp: salotz.038_key-chords
+title: "Key Chords"
+status: draft
+summary: "Canonical representation for key presses in schemas and documentation."
+---
 
-- nexp :: `salotz.038_key-chords`
-- long name :: Key chord strings
-- executive summary :: Canonical representation for key presses in schemas and documentation.
+# 038: Key chords
 
 ## Motivation
 

@@ -1,8 +1,11 @@
-# Extended XDG Base Directory Specification
+---
+nexp: salotz.024_extended_xdg_base_directory
+title: "Extended XDG Base Directory Specification"
+status: draft
+summary: "This RFC extends the XDG Base Directory Specification with additional user-local directories and environment variables (prefixed `XDGX_`) for common use cases not covered by the base spec. It defines `~/.local/opt` (or `XDGX_OPT_HOME`) for ad-hoc user-managed software installs, `~/.local/tmp` (`XDGX_TMP_HOME`) as a user-local temporary directory distinct from the system `/tmp`, `~/.local/scratch` (`XDGX_SCRATCH_HOME`) for ephemeral batch-process scratch space, and `~/.local/var` (`XDGX_VAR_HOME`) for variable/persistent data akin to the FHS `/var`. Includes recommendations for snapshotting, cleanup policies, and usage to improve system organization, backup strategies, and performance."
+---
 
-- nexp :: `salotz.024_extended_xdg_base_directory`
-- long name :: Extended XDG Base Directory Specification
-- executive summary :: This RFC extends the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir/latest/) with additional user-local directories and environment variables (prefixed `XDGX_`) for common use cases not covered by the base spec. It defines `~/.local/opt` (or `XDGX_OPT_HOME`) for ad-hoc user-managed software installs, `~/.local/tmp` (`XDGX_TMP_HOME`) as a user-local temporary directory distinct from the system `/tmp`, `~/.local/scratch` (`XDGX_SCRATCH_HOME`) for ephemeral batch-process scratch space, and `~/.local/var` (`XDGX_VAR_HOME`) for variable/persistent data akin to the FHS `/var`. Includes recommendations for snapshotting, cleanup policies, and usage to improve system organization, backup strategies, and performance.
+# Extended XDG Base Directory Specification
 
 This RFC adds some minor extensions to the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir/latest/) to cover a wider variety of use cases.
 

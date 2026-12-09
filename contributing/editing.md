@@ -1,19 +1,20 @@
 As an editor of RFCs you are responsible for checking the work of the author.
 
-## Check Links
+## Check links
 
 All links should be checked that they are valid.
 
-## Check Metadata
+Intra-catalog RFC references are citations (`RFC 39` or `RFC 039`),
+not markdown hrefs to filesystem paths.
+Same-RFC files and external URLs are ordinary markdown links.
 
-Metadata should be valid and complete.
+## Check metadata
 
-## Spelling and Grammar
+Each proposal `README.md` has YAML frontmatter that is valid and
+complete per RFC 3: `nexp`, `title`, `status`, `summary`.
+Do not keep a handwritten catalog row in the top-level `README.md`.
+
+## Spelling and grammar
 
 Spelling and grammar should be fixed where obvious. Larger changes
 should request input from the author.
-
-## Index
-
-There should be an index entry given in the top-level `README.md` for
-each new RFC.

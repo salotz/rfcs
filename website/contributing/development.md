@@ -41,8 +41,9 @@ Do not enable Pitchfork shell auto-start. Agents do not start the daemon unless 
 
 | Path | Role |
 | --- | --- |
-| `src/pages/` | Routes (`index.astro` is the README intro plus catalog) |
-| `src/lib/catalog.ts` | Parses `../README.md` and loads `../rfcs/**/*.md` |
+| `src/pages/` | Routes (`index.astro` is homepage chrome, Markdoc intro, catalog) |
+| `src/content/pages/` | Site Markdoc (`home.mdoc` is the homepage intro) |
+| `src/lib/catalog.ts` | Loads `../rfcs/**/*.md` |
 | `src/lib/markdown.ts` | GFM render and rewrite of in-repo links |
 | `src/styles/global.css` | Tokens and page styles |
 | `public/` | Favicon |
@@ -51,7 +52,8 @@ Proposal markdown stays in the RFC directories. This site does not copy it.
 
 ## Content
 
-The catalog index (nexp, status, executive summary) is parsed from the repo README.
+The homepage intro is [`src/content/pages/home.mdoc`](../src/content/pages/home.mdoc), not the repo README.
+The catalog index (nexp, status, executive summary) comes from each proposal README's YAML frontmatter.
 Each RFC directory's Markdown files become pages under `/rfcs/<nexp>/`.
 Relative links to other RFCs are rewritten to those routes.
 `schemas/` links go to GitHub.

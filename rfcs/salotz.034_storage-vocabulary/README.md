@@ -1,8 +1,11 @@
-# Storage vocabulary
+---
+nexp: salotz.034_storage-vocabulary
+title: "Storage vocabulary"
+status: draft
+summary: "Controlled vocabulary for storage as a domain. Three kinds — block, filesystem, and object — which may layer on each other. Defines devices, pools, filesystems (block and virtual), shares, mounting (a filesystem to a path), and attachment (a block target to a host). Store, repository, and resource are an additional application-data vocabulary on those layers, not kinds of storage. Does not use volume (SAN, LVM, Docker, and Kubernetes all mean different things by it). Includes what partition tables, fstab, and similar configs map, and mappings from LVM, btrfs, Unraid, iSCSI, NFS, and related systems."
+---
 
-- nexp :: `salotz.034_storage-vocabulary`
-- long name :: Storage vocabulary
-- executive summary :: Controlled vocabulary for storage as a domain. Three kinds — block, filesystem, and object — which may layer on each other. Defines devices, pools, filesystems (block and virtual), shares, mounting (a filesystem to a path), and attachment (a block target to a host). Store, repository, and resource are an additional application-data vocabulary on those layers, not kinds of storage. Does not use volume (SAN, LVM, Docker, and Kubernetes all mean different things by it). Includes what partition tables, fstab, and similar configs map, and mappings from LVM, btrfs, Unraid, iSCSI, NFS, and related systems.
+# Storage vocabulary
 
 This RFC is a controlled vocabulary and a small schema for talking about **storage**.
 Term headings follow [RFC 29](../salotz.029_glossary-format/README.md) so definitions are linkable.

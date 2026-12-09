@@ -1,3 +1,4 @@
+import { parse as parseYaml } from 'yaml';
 import { LINKS } from '../consts';
 
 const RFC_FILES = import.meta.glob('../../../rfcs/**/*.md', {
@@ -6,16 +7,9 @@ const RFC_FILES = import.meta.glob('../../../rfcs/**/*.md', {
 	eager: true,
 }) as Record<string, string>;
 
-const README_FILES = import.meta.glob('../../../README.md', {
-	query: '?raw',
-	import: 'default',
-	eager: true,
-}) as Record<string, string>;
-
 export interface RfcIndexEntry {
 	number: string;
 	title: string;
-	anchor: string;
 	nexp: string;
 	status: string;
 	summary: string;
@@ -37,14 +31,6 @@ export interface RfcBundle {
 	index: RfcIndexEntry;
 	pages: RfcPage[];
 	readme: RfcPage;
-}
-
-function readmeSource(): string {
-	const values = Object.values(README_FILES);
-	if (values.length !== 1) {
-		throw new Error('expected exactly one repo README.md');
-	}
-	return values[0] ?? '';
 }
 
 function parseRfcPath(vitePath: string): { nexp: string; rel: string } | null {
@@ -85,79 +71,46 @@ function humanizeRel(rel: string): string {
 	return spaced ? spaced.charAt(0).toUpperCase() + spaced.slice(1) : leaf;
 }
 
-function headingTitle(markdown: string, fallback: string): string {
-	const match = markdown.match(/^#\s+(.+)$/m);
-	return match?.[1]?.trim() ?? fallback;
-}
-
 /** Drop a leading ATX H1 so page chrome can own the title. */
 export function stripLeadingH1(markdown: string): string {
-	return markdown.replace(/^#\s+.*\n+/, '');
+	return markdown.replace(/^\s*#\s+.*\n+/, '');
 }
 
-function stripBlockquote(block: string): string {
-	return block
-		.split('\n')
-		.map((line) => line.replace(/^>\s?/, ''))
-		.join('\n')
-		.trim();
+function numberFromNexp(nexp: string): string {
+	return nexp.match(/\.([0-9A-Z]+)/)?.[1] ?? '';
 }
 
-export function parseIndex(readme: string): RfcIndexEntry[] {
-	const chunks = readme.split(/^### /m).slice(1);
-	const entries: RfcIndexEntry[] = [];
-	for (const chunk of chunks) {
-		const header = chunk.match(/^(\d+):\s+(.+?)\s+\{#(rfc-\d+)\}/);
-		if (!header) {
-			continue;
-		}
-		const number = header[1] ?? '';
-		const title = header[2] ?? '';
-		const anchor = header[3] ?? '';
-		const nexp = chunk.match(/nexp\s*::\s*`([^`]+)`/)?.[1] ?? '';
-		const status = chunk.match(/status\s*::\s*(\S+)/)?.[1] ?? 'UNKNOWN';
-		const quoted = chunk.match(/Executive Summary:\s*((?:>.*\n?)+)/);
-		const summary = quoted ? stripBlockquote(quoted[1] ?? '') : '';
-		if (!nexp) {
-			continue;
-		}
-		entries.push({ number, title, anchor, nexp, status, summary });
+function asString(value: unknown, field: string, nexp: string): string {
+	if (typeof value !== 'string' || !value.trim()) {
+		throw new Error(`rfcs/${nexp}/README.md frontmatter ${field} must be a non-empty string`);
 	}
-	return entries;
+	return value;
 }
 
-export function repoIntroMarkdown(): string {
-	const readme = readmeSource();
-	const cut = readme.split(/^## Proposals\s*$/m)[0] ?? readme;
-	return stripLeadingH1(cut).trim();
-}
-
-function loadPages(): RfcPage[] {
-	const pages: RfcPage[] = [];
-	for (const [vitePath, body] of Object.entries(RFC_FILES)) {
-		const parsed = parseRfcPath(vitePath);
-		if (!parsed) {
-			continue;
-		}
-		const slug = pageSlug(parsed.rel);
-		const isReadme = slug === '';
-		const sourcePath = `rfcs/${parsed.nexp}/${parsed.rel}.md`;
-		pages.push({
-			nexp: parsed.nexp,
-			slug,
-			rel: parsed.rel,
-			title: isReadme
-				? headingTitle(body, parsed.rel)
-				: humanizeRel(parsed.rel),
-			href: hrefFor(parsed.nexp, slug),
-			sourcePath,
-			fileLabel: pageFileLabel(parsed.rel),
-			body,
-			isReadme,
-		});
+function splitFrontmatter(raw: string): { data: Record<string, unknown>; body: string } | null {
+	const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+	if (!match) {
+		return null;
 	}
-	pages.sort((a, b) => a.sourcePath.localeCompare(b.sourcePath));
-	return pages;
+	const parsed = parseYaml(match[1] ?? '');
+	if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+		return null;
+	}
+	return { data: parsed as Record<string, unknown>, body: match[2] ?? '' };
+}
+
+function indexFromFrontmatter(nexp: string, data: Record<string, unknown>): RfcIndexEntry {
+	const fmNexp = asString(data.nexp, 'nexp', nexp);
+	if (fmNexp !== nexp) {
+		throw new Error(`rfcs/${nexp}/README.md frontmatter nexp ${fmNexp} does not match directory`);
+	}
+	return {
+		nexp,
+		number: numberFromNexp(nexp),
+		title: asString(data.title, 'title', nexp),
+		status: asString(data.status, 'status', nexp),
+		summary: asString(data.summary, 'summary', nexp),
+	};
 }
 
 let cachedBundles: RfcBundle[] | undefined;
@@ -166,28 +119,78 @@ export function loadRfcBundles(): RfcBundle[] {
 	if (cachedBundles) {
 		return cachedBundles;
 	}
-	const index = parseIndex(readmeSource());
-	const pages = loadPages();
-	const byNexp = new Map<string, RfcPage[]>();
-	for (const page of pages) {
-		const list = byNexp.get(page.nexp) ?? [];
-		list.push(page);
-		byNexp.set(page.nexp, list);
-	}
-	const bundles: RfcBundle[] = [];
-	for (const entry of index) {
-		const group = byNexp.get(entry.nexp) ?? [];
-		const readme = group.find((page) => page.isReadme);
-		if (!readme) {
+
+	const byNexp = new Map<string, { pages: RfcPage[]; index?: RfcIndexEntry }>();
+
+	for (const [vitePath, raw] of Object.entries(RFC_FILES)) {
+		const parsed = parseRfcPath(vitePath);
+		if (!parsed) {
 			continue;
 		}
-		const rest = group.filter((page) => !page.isReadme);
+		const slug = pageSlug(parsed.rel);
+		const isReadme = slug === '';
+		const sourcePath = `rfcs/${parsed.nexp}/${parsed.rel}.md`;
+		const group = byNexp.get(parsed.nexp) ?? { pages: [] };
+
+		if (isReadme) {
+			const fm = splitFrontmatter(raw);
+			if (!fm) {
+				throw new Error(`${sourcePath} is missing YAML frontmatter`);
+			}
+			const index = indexFromFrontmatter(parsed.nexp, fm.data);
+			group.index = index;
+			group.pages.push({
+				nexp: parsed.nexp,
+				slug,
+				rel: parsed.rel,
+				title: index.title,
+				href: hrefFor(parsed.nexp, slug),
+				sourcePath,
+				fileLabel: pageFileLabel(parsed.rel),
+				body: fm.body,
+				isReadme,
+			});
+		} else {
+			group.pages.push({
+				nexp: parsed.nexp,
+				slug,
+				rel: parsed.rel,
+				title: humanizeRel(parsed.rel),
+				href: hrefFor(parsed.nexp, slug),
+				sourcePath,
+				fileLabel: pageFileLabel(parsed.rel),
+				body: raw,
+				isReadme,
+			});
+		}
+
+		byNexp.set(parsed.nexp, group);
+	}
+
+	const bundles: RfcBundle[] = [];
+	for (const [nexp, group] of byNexp) {
+		const readme = group.pages.find((page) => page.isReadme);
+		if (!readme || !group.index) {
+			throw new Error(`rfcs/${nexp}/README.md is missing or has invalid frontmatter`);
+		}
+		group.pages.sort((a, b) => a.sourcePath.localeCompare(b.sourcePath));
+		const rest = group.pages.filter((page) => !page.isReadme);
 		bundles.push({
-			index: entry,
+			index: group.index,
 			readme,
 			pages: [readme, ...rest],
 		});
 	}
+
+	bundles.sort((a, b) => {
+		const an = Number.parseInt(a.index.number, 10);
+		const bn = Number.parseInt(b.index.number, 10);
+		if (an !== bn) {
+			return an - bn;
+		}
+		return a.index.nexp.localeCompare(b.index.nexp);
+	});
+
 	cachedBundles = bundles;
 	return bundles;
 }
@@ -214,6 +217,18 @@ export function neighbors(nexp: string): {
 		prev: all[i - 1]?.index,
 		next: all[i + 1]?.index,
 	};
+}
+
+/** Map catalog RFC numbers without leading zeros (`39`) to nexp. */
+export function rfcNumberToNexp(): Map<string, string> {
+	const map = new Map<string, string>();
+	for (const bundle of loadRfcBundles()) {
+		const n = Number.parseInt(bundle.index.number, 10);
+		if (Number.isFinite(n)) {
+			map.set(String(n), bundle.index.nexp);
+		}
+	}
+	return map;
 }
 
 export function sourceUrl(sourcePath: string): string {

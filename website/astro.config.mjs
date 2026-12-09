@@ -1,5 +1,6 @@
 // @ts-check
 
+import markdoc from '@astrojs/markdoc';
 import { defineConfig } from 'astro/config';
 
 // Local mockup and a future GitHub Pages project site share this config.
@@ -9,4 +10,5 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
 	site: 'https://salotz.github.io',
 	trailingSlash: 'always',
+	integrations: [markdoc()],
 });

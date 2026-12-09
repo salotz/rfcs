@@ -1,8 +1,11 @@
-# PRJX: Project Layout and Specification
+---
+nexp: salotz.028_prjx
+title: "PRJX Project Layout and Specification"
+status: draft
+summary: "Extends project-local layout conventions beyond the PRJ Base Directory Spec under the name PRJX (\"Project Spec Extended\"). Defines project-root discovery (`PRJX_ROOT` / `.prjx-root`), portable vs host-local directories (`.config` / `.local`), fully qualified project and replica names, project IDs, XDG/XDGX integration under a `prjx/` namespace, and project-local environment variables prefixed `PRJX__`."
+---
 
-- nexp :: `salotz.028_prjx`
-- long name :: PRJX: Project Layout and Specification
-- executive summary :: Extends project-local layout conventions beyond the PRJ Base Directory Spec under the name PRJX ("Project Spec Extended"). Defines project-root discovery (`PRJX_ROOT` / `.prjx-root`), portable vs host-local directories (`.config` / `.local`), fully qualified project and replica names, project IDs, XDG/XDGX integration under a `prjx/` namespace, and project-local environment variables prefixed `PRJX__`.
+# PRJX: Project Layout and Specification
 
 This RFC builds on the [PRJ Base Directory
 Specification](https://github.com/numtide/prj-spec) and [RFC 27](../salotz.027_env-nexps/README.md) directly and takes

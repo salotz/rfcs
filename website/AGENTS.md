@@ -1,6 +1,6 @@
 # RFC website
 
-Astro site in this directory. Not the RFC prose; those stay in `../rfcs/` and `../README.md`.
+Astro site in this directory. Homepage intro is Markdoc in `src/content/pages/`. RFC prose stays in `../rfcs/`.
 
 ## Pointers
 

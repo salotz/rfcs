@@ -1,8 +1,11 @@
-# 037: Denote assets
+---
+nexp: salotz.037_denote-asset
+title: "Denote Assets"
+status: draft
+summary: "Extension to Denote supporting attachments to notes via sidecar folders and support for directory based assets."
+---
 
-- nexp :: `salotz.037_denote-asset`
-- long name :: Denote sidecars and directory assets
-- executive summary :: Extension to Denote supporting attachments to notes via sidecar folders and support for directory based assets.
+# 037: Denote assets
 
 ## Motivation
 

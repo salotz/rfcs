@@ -33,7 +33,7 @@ have a stable home.
 ## Editing
 
 See [editing.md](editing.md) for the editor checklist (links, metadata,
-spelling/grammar, and index updates).
+spelling/grammar).
 
 ## Website
 

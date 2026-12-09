@@ -1,0 +1,80 @@
+---
+interface Props {
+	nexp: string;
+}
+
+const { nexp } = Astro.props;
+---
+
+<span class="nexp-copy">
+	<span class="nexp-copy-value">{nexp}</span>
+	<button
+		type="button"
+		class="nexp-copy-btn"
+		data-copy={nexp}
+		aria-label={`Copy ${nexp}`}
+		title="Copy nexp"
+	>
+		<svg class="icon-copy" viewBox="0 0 16 16" aria-hidden="true">
+			<rect x="5.5" y="5.5" width="8" height="8" rx="1.2"></rect>
+			<path d="M10.5 5.5V3.7A1.2 1.2 0 0 0 9.3 2.5H3.7A1.2 1.2 0 0 0 2.5 3.7v5.6A1.2 1.2 0 0 0 3.7 10.5H5.5"
+			></path>
+		</svg>
+		<svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true">
+			<path d="M3.5 8.5 6.5 11.5 12.5 4.5"></path>
+		</svg>
+	</button>
+</span>
+
+<script>
+	function markCopied(btn: HTMLButtonElement) {
+		const previous = btn.getAttribute('aria-label');
+		btn.classList.add('is-copied');
+		btn.setAttribute('aria-label', 'Copied');
+		window.setTimeout(() => {
+			btn.classList.remove('is-copied');
+			if (previous) {
+				btn.setAttribute('aria-label', previous);
+			}
+		}, 1200);
+	}
+
+	async function copyNexp(value: string, btn: HTMLButtonElement) {
+		try {
+			await navigator.clipboard.writeText(value);
+			markCopied(btn);
+			return;
+		} catch {
+			const ta = document.createElement('textarea');
+			ta.value = value;
+			ta.setAttribute('readonly', '');
+			ta.style.position = 'fixed';
+			ta.style.left = '-9999px';
+			document.body.append(ta);
+			ta.select();
+			try {
+				document.execCommand('copy');
+				markCopied(btn);
+			} finally {
+				ta.remove();
+			}
+		}
+	}
+
+	document.addEventListener('click', (event) => {
+		const target = event.target;
+		if (!(target instanceof Element)) {
+			return;
+		}
+		const btn = target.closest<HTMLButtonElement>('.nexp-copy-btn');
+		if (!btn) {
+			return;
+		}
+		const value = btn.getAttribute('data-copy');
+		if (!value) {
+			return;
+		}
+		event.preventDefault();
+		void copyNexp(value, btn);
+	});
+</script>

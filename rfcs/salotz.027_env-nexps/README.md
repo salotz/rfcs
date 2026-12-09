@@ -1,9 +1,11 @@
+---
+nexp: salotz.027_env-nexps
+title: "Environment Variable Name Expressions"
+status: draft
+summary: "Adapts name expressions (nexps) to UNIX-style environment variable names. Defines screaming-snake-case names with single underscores separating words and double underscores (dunders) separating fields, plus conventions for leading underscores to mark user-configured vs application-internal \"hidden\" variables. Covers names only, not values, and is designed to coexist with shell variables in the global environment namespace."
+---
+
 # Environment Variable Name Expressions
-
-- nexp :: `salotz.027_env-nexps`
-- long name :: Environment Variable Name Expressions
-- executive summary :: Adapts name expressions (nexps) to UNIX-style environment variable names. Defines screaming-snake-case names with single underscores separating words and double underscores (dunders) separating fields, plus conventions for leading underscores to mark user-configured vs application-internal "hidden" variables. Covers names only, not values, and is designed to coexist with shell variables in the global environment namespace.
-
 
 This RFC is inspired by "name expressions" (nexp) [RFC
 4](../salotz.004_nexps/README.md) but adapting the particular constraints of

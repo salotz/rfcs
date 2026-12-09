@@ -5,6 +5,11 @@ Work-process: agent-guidelines personal work-process (In Progress / Backlog only
 
 ## In Progress
 
+### rfc-authoring
+
+YAML frontmatter as RFC metadata, catalog generated from that, pathless citations.
+Plan: [./salotz/rfc-authoring/](./salotz/rfc-authoring/).
+
 ### 036-forge-issue-labels
 
 First draft of RFC 036 (forge issue label vocabulary) plus CUE schema.

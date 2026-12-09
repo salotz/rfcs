@@ -1,8 +1,11 @@
-# Glossary Format
+---
+nexp: salotz.029_glossary-format
+title: "Glossary Format"
+status: draft
+summary: "Defines a simple Markdown format for glossaries: a top-level `# Glossary` heading, one `## term` subheading per entry, short definition bodies, and in-document cross-links between terms. Prefer this over tables so definitions remain linkable. Originally specified inline in RFC 22; extracted here for reuse across RFCs, projects, and shared agent guidelines."
+---
 
-- nexp :: `salotz.029_glossary-format`
-- long name :: Glossary Format
-- executive summary :: Defines a simple Markdown format for glossaries: a top-level `# Glossary` heading, one `## term` subheading per entry, short definition bodies, and in-document cross-links between terms. Prefer this over tables so definitions remain linkable. Originally specified inline in RFC 22; extracted here for reuse across RFCs, projects, and shared agent guidelines.
+# Glossary Format
 
 This RFC standardizes how glossaries are written in Markdown so that
 humans and agents can reliably author, link, and extend term

@@ -1,20 +1,11 @@
+---
+nexp: salotz.030_application-info
+title: "Application Info"
+status: draft
+summary: "Defines a static, machine- and human-readable application info document for software products: context and usage metadata that operators, agents, and tools can consume without scraping READMEs or CLI help strings. The default path is `.appinfo/meta.toml` at the application project root. The format is a small TOML core (`version`, optional `[project]`, `[products.*]`) plus an open extension rule: new concerns add their own top-level or per-product tables and define their own shape—no `[tool.*]` namespace. Environment variable registries are specified in RFC 031. Complementary to jdx packslip (signed release / supply-chain install metadata) and RFC 28 PRJX project-management metadata (`.config/_project-meta.toml`), not a replacement for either."
+---
+
 # Application Info
-
-- nexp :: `salotz.030_application-info`
-- long name :: Application Info
-- executive summary ::
-Defines a static, machine- and human-readable **application info** document for software products:
-context and usage metadata that operators,
-agents, and tools can consume without scraping READMEs or CLI help strings.
-The default path is `.appinfo/meta.toml` at the application project root.
-The format is a small TOML core (`version`,
-optional `[project]`, `[products.*]`) plus an open extension rule:
-new concerns add their own top-level or per-product tables and define their own shape.
-Environment-variable registries are specified separately in
-[RFC 031](../salotz.031_application-env/README.md).
-Complementary to jdx packslip (signed release / supply-chain install metadata) and RFC 28 PRJX project-management metadata (`.config/_project-meta.toml`),
-not a replacement for either.
-
 
 ## Motivation
 

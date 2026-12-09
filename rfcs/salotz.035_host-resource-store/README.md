@@ -1,8 +1,11 @@
-# Host Resource Store Directory Layout
+---
+nexp: salotz.035_host-resource-store
+title: "Host Resource Store Directory Layout"
+status: draft
+summary: "Defines a directory layout for host home directories for storing and organizing bulk data resources. Distinguishes a physical **store directory** on host-associated storage from a logical **resource directory** that applications use, so data from multiple mounted filesystems can be merged without rewriting application paths."
+---
 
-- nexp :: `salotz.035_host-resource-store`
-- long name :: Host Resource Store Directory Layout
-- executive summary :: Defines a directory layout for host home directories for storing and organizing bulk data resources. Distinguishes a physical **store directory** on host-associated storage from a logical **resource directory** that applications use, so data from multiple mounted filesystems can be merged without rewriting application paths.
+# Host Resource Store Directory Layout
 
 ## Motivation
 

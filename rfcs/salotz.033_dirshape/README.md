@@ -1,8 +1,11 @@
-# Dirshape: Filesystem Layout Requirements
+---
+nexp: salotz.033_dirshape
+title: "Dirshape"
+status: draft
+summary: "Reusable encoding of directory and filename requirements. Authors write a compact layout spec; a compiler expands it to a strict intermediate tree keyed by on-disk names. One injected root per check. v1 is exact-name constraints; globs (including non-final segments), walk-and-unify, and layout anchors are designed in. Consuming RFCs and `external/` modules import this RFC’s schemas. Content types stay separate from placement."
+---
 
-- nexp :: `salotz.033_dirshape`
-- long name :: Dirshape: Filesystem Layout Requirements
-- executive summary :: Reusable encodings and schemas for **directory and filename layout requirements**.
+# Dirshape: Filesystem Layout Requirements
 
 ## Motivation
 

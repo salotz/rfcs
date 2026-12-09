@@ -1,19 +1,11 @@
-# Application Environment Registry
+---
+nexp: salotz.031_application-env
+title: "Application Environment Registry"
+status: draft
+summary: "Defines environment-variable declaration tables for RFC 030 application info documents (`.appinfo/meta.toml`). Products document shared and per-product env prefixes and variable maps (`[env]` / `[products.<id>.env]`) as per-name subtables so humans, agents, and help tooling can discover what a product reads without executing it. Entries MAY carry RFC 032 value metadata: `type`, `policy`, structured `default` (`value` and/or `resolution`), enum `values`, and `aliases` as canonical → alias list. Descriptive by default; name form follows RFC 27. Does not own project-local `PRJX__*` leaves (RFC 28)."
+---
 
-- nexp :: `salotz.031_application-env`
-- long name :: Application Environment Registry
-- executive summary ::
-Defines environment-variable declaration tables for
-[RFC 030](../salotz.030_application-info/README.md) application info documents
-(`.appinfo/meta.toml`).
-Products document shared and per-product env prefixes and variable maps
-(`[env]` / `[products.<id>.env]`) as per-name subtables so humans, agents,
-and help tooling can discover what a product reads without executing it or
-scraping prose.
-Entries MAY carry value metadata from
-[RFC 032](../salotz.032_env-value-types/README.md):
-`type`, `policy`, `default` (literal or structured), and for enums
-canonical `values` plus `aliases` (canonical → alias list).
+# Application Environment Registry
 
 ## Motivation
 

@@ -1,6 +1,6 @@
-export const SITE_TITLE = 'salotz RFCs';
+export const SITE_TITLE = 'Mini-Standards by salotz.info';
 export const SITE_DESCRIPTION =
-	'Semi-standards for people and agents: numbered proposals you may opt into.';
+	'salotz.info Mini-Standards';
 
 export const LINKS = {
 	github: 'https://github.com/salotz/rfcs',

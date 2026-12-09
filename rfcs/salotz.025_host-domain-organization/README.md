@@ -1,8 +1,11 @@
-# Host Domain Organization
+---
+nexp: salotz.025_host-domain-organization
+title: "Host Domain Organization"
+status: draft
+summary: "Provides guidelines for organizing project work on host systems. Distinguishes local (host-only) and remote (shared/persisted, e.g. git) work. Defines scratch space, domains (e.g. personal vs work contexts), inboxes, and staging (\"outbox\") areas. Recommends `~/scratch` and `~/local/work` for local; `~/tree/<domain>/` (with `devel/`, `projects/`, `admin/`) for remote work organized by domain; and inbox/outbox under `~/Downloads`, `~/local/`, or domain trees."
+---
 
-- nexp :: `salotz.025_host-domain-organization`
-- long name :: Host Domain Organization
-- executive summary :: Provides guidelines for organizing project work on host systems. Distinguishes local (host-only) and remote (shared/persisted, e.g. git) work. Defines scratch space, domains (e.g. personal vs work contexts), inboxes, and staging ("outbox") areas. Recommends `~/scratch` and `~/local/work` for local; `~/tree/<domain>/` (with `devel/`, `projects/`, `admin/`) for remote work organized by domain; and inbox/outbox under `~/Downloads`, `~/local/`, or domain trees.
+# Host Domain Organization
 
 On a host system there are numerous methods for organizing programmatic organization of files.
 

@@ -20,6 +20,7 @@
 	--measure: 42rem;
 	--measure-wide: 64rem;
 	--radius: 0.3rem;
+	--header-offset: 5.5rem;
 }
 
 *,
@@ -31,6 +32,7 @@
 html {
 	background: var(--bg);
 	color: var(--ink);
+	scroll-padding-top: var(--header-offset);
 }
 
 body {
@@ -75,6 +77,7 @@ h6 {
 	line-height: 1.25;
 	color: var(--ink);
 	margin: 1.6rem 0 0.5rem;
+	scroll-margin-top: var(--header-offset);
 }
 
 h1 {
@@ -89,6 +92,29 @@ h2 {
 
 h3 {
 	font-size: 1.1rem;
+}
+
+@keyframes target-in {
+	from {
+		background-color: color-mix(in srgb, var(--accent) 28%, var(--bg));
+	}
+	to {
+		background-color: color-mix(in srgb, var(--accent) 10%, var(--bg));
+	}
+}
+
+:is(h1, h2, h3, h4, h5, h6):target {
+	background-color: color-mix(in srgb, var(--accent) 10%, var(--bg));
+	box-shadow: inset 3px 0 0 var(--accent);
+	padding: 0.2rem 0.55rem 0.2rem 0.65rem;
+	margin-left: -0.65rem;
+	animation: target-in 0.9s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:is(h1, h2, h3, h4, h5, h6):target {
+		animation: none;
+	}
 }
 
 p {
@@ -380,10 +406,80 @@ td {
 	color: var(--muted);
 }
 
+.nexp-copy {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.35rem;
+	max-width: 100%;
+}
+
+.nexp-copy-value {
+	word-break: break-all;
+}
+
+.nexp-copy-btn {
+	flex: none;
+	align-self: center;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.3rem;
+	height: 1.3rem;
+	padding: 0;
+	border: 1px solid var(--rule);
+	background: #fff;
+	color: var(--muted);
+	border-radius: var(--radius);
+	cursor: pointer;
+}
+
+.nexp-copy-btn:hover,
+.nexp-copy-btn:focus-visible {
+	color: var(--ink);
+	border-color: var(--ink);
+}
+
+.nexp-copy-btn.is-copied {
+	color: var(--accent);
+	border-color: var(--accent);
+}
+
+.nexp-copy-btn svg {
+	width: 0.72rem;
+	height: 0.72rem;
+	display: block;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.nexp-copy-btn .icon-check {
+	display: none;
+}
+
+.nexp-copy-btn.is-copied .icon-copy {
+	display: none;
+}
+
+.nexp-copy-btn.is-copied .icon-check {
+	display: block;
+}
+
 .rfc-summary {
 	margin: 0.35rem 0 0;
 	color: var(--muted);
 	font-size: 0.98rem;
+}
+
+.rfc-summary code {
+	font-size: 0.88em;
+	color: var(--ink);
+}
+
+.rfc-summary a {
+	color: var(--accent);
 }
 
 .status {
@@ -396,6 +492,12 @@ td {
 	padding: 0.15rem 0.4rem;
 	height: fit-content;
 	white-space: nowrap;
+	text-decoration: none;
+}
+
+.status:hover {
+	color: var(--ink);
+	border-color: var(--ink);
 }
 
 .prose {
@@ -416,7 +518,7 @@ td {
 
 .doc-side {
 	position: sticky;
-	top: 4.2rem;
+	top: var(--header-offset);
 	font-family: var(--font-ui);
 	font-size: 0.9rem;
 }
@@ -548,6 +650,40 @@ td {
 	color: var(--muted);
 	font-family: var(--font-mono);
 	font-size: 0.85rem;
+}
+
+.doc-nexp {
+	word-break: break-all;
+}
+
+.doc-summary {
+	max-width: var(--measure);
+	margin: 0 0 1.75rem;
+	padding: 0.85rem 1rem 0.8rem 1.1rem;
+	background: var(--bg-2);
+	border: 1px solid var(--rule);
+	box-shadow: inset 3px 0 0 var(--accent);
+	font-family: var(--font-ui);
+	font-size: 0.98rem;
+	line-height: 1.45;
+	color: var(--ink);
+}
+
+.doc-summary-label {
+	font-size: 0.68rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--accent);
+	font-weight: 700;
+	margin: 0 0 0.4rem;
+}
+
+.doc-summary-body > :first-child {
+	margin-top: 0;
+}
+
+.doc-summary-body > :last-child {
+	margin-bottom: 0;
 }
 
 .doc-nav {

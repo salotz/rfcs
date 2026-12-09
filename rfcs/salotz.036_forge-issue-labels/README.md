@@ -1,8 +1,11 @@
-# 036: Forge issue labels
+---
+nexp: salotz.036_forge-issue-labels
+title: "Forge Issue Labels"
+status: draft
+summary: "A small, opt-in vocabulary for labels on public forge issues and pull requests. Labels are grouped into independent axes (kind, impact, area, intake, disposition)."
+---
 
-- nexp :: `salotz.036_forge-issue-labels`
-- long name :: Forge Issue Label Vocabulary
-- executive summary :: A small vocabulary for labels on public forge issues and pull requests.
+# 036: Forge issue labels
 
 ## Motivation
 

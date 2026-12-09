@@ -1,14 +1,11 @@
+---
+nexp: salotz.014_project-declarations
+title: "Project Declarations"
+status: draft
+summary: "A best practice for publishing short, structured project declarations so consumers and contributors can judge fitness, risk, and expected quality at a glance. Topics include lifecycle phase, maintenance intent, authorship method (e.g. AI-assisted or AI-authored), contribution stance, and support. Includes suggested vocabularies and a README table convention."
+---
+
 # 014: Project Declarations
-
-- nexp :: `salotz.014_project-declarations`
-- long name :: Project Declarations
-- executive summary :: A best practice for publishing short, structured
-  project declarations so consumers and contributors can judge fitness,
-  risk, and expected quality at a glance. Topics include lifecycle phase,
-  maintenance intent, authorship method (e.g. AI-assisted or AI-authored),
-  contribution stance, and support. Includes suggested vocabularies and a
-  README table convention.
-
 
 Projects benefit from stating a few high-signal facts up front: how far
 along the work is, how it will be cared for, how it was produced, and
