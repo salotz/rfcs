@@ -1,0 +1,20 @@
+#:schema https://pitchfork.jdx.dev/schema.json
+
+# Named project daemons. Foreground recipe remains `mise run dev`.
+# Operator catalog: `mise run up` / `down` / `status` (not raw pitchfork).
+# https://pitchfork.jdx.dev/guides/mise-integration
+#
+# Namespace is the yerk replica id (personal/rfcs/master) with
+# "/" as "." — pitchfork qualified ids are only namespace/daemon.
+# Do not use the inner folder name "website" as the namespace.
+
+namespace = "personal.rfcs.master"
+
+[daemons.dev]
+run = "npm run dev -- --host 127.0.0.1 --port $PORT"
+mise = true
+# Host reservation: third 10-port tranche (61020-61029).
+# Catalog: ~/.bimker/lib/configs/yerk/ports.toml
+port = { expect = [61020], bump = 9 }
+# $PORT is not expanded in ready_http.url (pitchfork 2.36).
+ready_cmd = "curl -fsS --max-time 2 http://127.0.0.1:$PORT/"

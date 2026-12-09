@@ -34,3 +34,8 @@ have a stable home.
 
 See [editing.md](editing.md) for the editor checklist (links, metadata,
 spelling/grammar, and index updates).
+
+## Website
+
+The catalog mockup lives in [website/](../website/).
+See [website/contributing/development.md](../website/contributing/development.md).

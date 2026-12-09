@@ -1,0 +1,22 @@
+---
+import RfcList from '../../components/RfcList.astro';
+import Site from '../../layouts/Site.astro';
+import { SITE_DESCRIPTION } from '../../consts';
+import { loadRfcBundles } from '../../lib/catalog';
+
+const entries = loadRfcBundles().map((bundle) => bundle.index);
+---
+
+<Site title="Catalog" description={SITE_DESCRIPTION}>
+	<section class="section">
+		<div class="wrap">
+			<div class="section-head">
+				<div>
+					<p class="kicker">Index</p>
+					<h1>Catalog</h1>
+				</div>
+			</div>
+			<RfcList entries={entries} filterable />
+		</div>
+	</section>
+</Site>

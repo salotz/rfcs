@@ -1,0 +1,110 @@
+---
+import Site from '../../layouts/Site.astro';
+import {
+	loadRfcBundles,
+	neighbors,
+	sourceUrl,
+	stripLeadingH1,
+	treeUrl,
+	type RfcBundle,
+	type RfcPage,
+} from '../../lib/catalog';
+import { renderMarkdown } from '../../lib/markdown';
+
+export function getStaticPaths() {
+	return loadRfcBundles().flatMap((bundle) =>
+		bundle.pages.map((page) => ({
+			params: {
+				slug: page.slug ? `${page.nexp}/${page.slug}` : page.nexp,
+			},
+			props: { bundle, page },
+		})),
+	);
+}
+
+interface Props {
+	bundle: RfcBundle;
+	page: RfcPage;
+}
+
+const { bundle, page } = Astro.props;
+const html = renderMarkdown(stripLeadingH1(page.body), { nexp: page.nexp });
+const { prev, next } = neighbors(page.nexp);
+const description = bundle.index.summary || bundle.index.title;
+const heading = page.isReadme
+	? `${bundle.index.number}: ${bundle.index.title}`
+	: page.title;
+const related = bundle.pages.filter((item) => !item.isReadme);
+---
+
+<Site title={heading} description={description}>
+	<div class="wrap doc-shell">
+		<aside class="doc-side">
+			<p class="doc-side-kicker">{bundle.index.nexp}</p>
+			<a
+				class:list={['doc-primary', { current: page.isReadme }]}
+				href={bundle.readme.href}
+				aria-current={page.isReadme ? 'page' : undefined}
+			>
+				<span class="doc-primary-label">Proposal</span>
+				<span class="doc-primary-title">{bundle.index.number}: {bundle.index.title}</span>
+				<span class="doc-primary-file">{bundle.readme.fileLabel}</span>
+			</a>
+			{
+				related.length > 0 && (
+					<section class="doc-related">
+						<h2>Related pages</h2>
+						<p class="doc-related-hint">Other files in this RFC folder</p>
+						<ul>
+							{related.map((item) => (
+								<li>
+									<a
+										class:list={['doc-related-link', { current: item.href === page.href }]}
+										href={item.href}
+										aria-current={item.href === page.href ? 'page' : undefined}
+									>
+										<span class="doc-related-title">{item.title}</span>
+										<span class="doc-related-file">{item.fileLabel}</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				)
+			}
+			<p class="doc-side-links">
+				<a href={sourceUrl(page.sourcePath)}>Source</a>
+				{' · '}
+				<a href={treeUrl(page.nexp)}>Folder</a>
+			</p>
+			<p class="doc-side-links"><a href="/rfcs/">All proposals</a></p>
+		</aside>
+		<article>
+			<p class="kicker">{page.isReadme ? 'Proposal' : `Related · ${bundle.index.nexp}`}</p>
+			<h1>{heading}</h1>
+			<div class="doc-meta">
+				<span class="status">{bundle.index.status}</span>
+				<span>{page.sourcePath}</span>
+			</div>
+			<div class="prose" set:html={html} />
+			<nav class="doc-nav">
+				{
+					prev ? (
+						<a href={`/rfcs/${prev.nexp}/`}>← {prev.number}: {prev.title}</a>
+					) : (
+						<span />
+					)
+				}
+				{
+					next ? (
+						<a href={`/rfcs/${next.nexp}/`}>
+							{next.number}: {next.title} →
+						</a>
+					) : (
+						<span />
+					)
+				}
+			</nav>
+		</article>
+	</div>
+</Site>

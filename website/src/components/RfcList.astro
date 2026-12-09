@@ -1,0 +1,70 @@
+---
+import type { RfcIndexEntry } from '../lib/catalog';
+
+interface Props {
+	entries: RfcIndexEntry[];
+	filterable?: boolean;
+}
+
+const { entries, filterable = false } = Astro.props;
+---
+
+{
+	filterable && (
+		<div class="filter">
+			<input
+				id="rfc-filter"
+				type="search"
+				placeholder="Filter by number, title, nexp…"
+				autocomplete="off"
+			/>
+			<p class="muted" id="rfc-count">
+				{entries.length} proposals
+			</p>
+		</div>
+	)
+}
+
+<ol class="rfc-list" id="rfc-list">
+	{
+		entries.map((entry) => (
+			<li
+				data-haystack={`${entry.number} ${entry.title} ${entry.nexp} ${entry.status}`.toLowerCase()}
+			>
+				<a class="rfc-row" href={`/rfcs/${entry.nexp}/`}>
+					<span class="rfc-num">{entry.number}</span>
+					<span>
+						<p class="rfc-title">{entry.title}</p>
+						<p class="rfc-nexp">{entry.nexp}</p>
+						{entry.summary && <p class="rfc-summary">{entry.summary}</p>}
+					</span>
+					<span class="status">{entry.status}</span>
+				</a>
+			</li>
+		))
+	}
+</ol>
+
+{
+	filterable && (
+		<script is:inline>
+			const input = document.getElementById('rfc-filter');
+			const list = document.getElementById('rfc-list');
+			const count = document.getElementById('rfc-count');
+			if (input && list && count) {
+				const items = [...list.querySelectorAll(':scope > li')];
+				input.addEventListener('input', () => {
+					const q = input.value.trim().toLowerCase();
+					let shown = 0;
+					for (const item of items) {
+						const hay = item.getAttribute('data-haystack') || '';
+						const match = !q || hay.includes(q);
+						item.classList.toggle('is-hidden', !match);
+						if (match) shown += 1;
+					}
+					count.textContent = `${shown} proposal${shown === 1 ? '' : 's'}`;
+				});
+			}
+		</script>
+	)
+}

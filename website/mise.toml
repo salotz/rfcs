@@ -1,0 +1,47 @@
+# Website tools and thin tasks. Usage: contributing/development.md
+
+[tools]
+node = "24.20.0"
+pitchfork = "2.36.0"
+
+[env]
+# Home ~/.npm is not writable in some agent environments; keep the cache here (gitignored).
+NPM_CONFIG_CACHE = "{{config_root}}/.local/npm-cache"
+# Telemetry tries to mkdir ~/.config/astro (not writable here).
+ASTRO_TELEMETRY_DISABLED = "1"
+
+[tasks.host-tool-check]
+description = "Check host tools from .bootstrap/host-tools.conf (no installs)"
+run = "sh .bootstrap/host-tool-check"
+
+[tasks.preload]
+description = "Install npm dependencies"
+run = "npm install"
+
+[tasks.clean-preload]
+description = "Remove node_modules (reinstall via mise run preload)"
+run = "rm -rf node_modules"
+
+[tasks.dev]
+description = "Astro dev server with hot reload (foreground)"
+run = "npm run dev -- --host 127.0.0.1 --port 61020"
+
+[tasks.up]
+description = "Start the Astro preview daemon (pitchfork)"
+run = "pitchfork start -l"
+
+[tasks.down]
+description = "Stop the Astro preview daemon (pitchfork)"
+run = "pitchfork stop -l"
+
+[tasks.status]
+description = "Show Pitchfork daemon status"
+run = "pitchfork list"
+
+[tasks.build]
+description = "Build the static site into dist/"
+run = "npm run build"
+
+[tasks.preview]
+description = "Serve the last production build"
+run = "npm run preview -- --host 127.0.0.1 --port 61020"

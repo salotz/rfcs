@@ -1,0 +1,44 @@
+---
+import RfcList from '../components/RfcList.astro';
+import Site from '../layouts/Site.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { loadRfcBundles, repoIntroMarkdown } from '../lib/catalog';
+import { renderMarkdown } from '../lib/markdown';
+import { LINKS } from '../consts';
+
+const introHtml = renderMarkdown(repoIntroMarkdown());
+const entries = loadRfcBundles().map((bundle) => bundle.index);
+---
+
+<Site title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="hero">
+		<div class="wrap">
+			<p class="kicker">Request for comments</p>
+			<h1>Semi-standards for people and agents.</h1>
+			<p class="lede">
+				Numbered, titled proposals you may opt into. The existence of an RFC is
+				not a requirement to adopt it.
+			</p>
+			<div class="cta">
+				<a class="btn btn-primary" href="/rfcs/">Browse the catalog</a>
+				<a class="btn btn-ghost" href={LINKS.github}>Source on GitHub</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap">
+			<div class="prose" set:html={introHtml} />
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap">
+			<div class="section-head">
+				<h2>Proposals</h2>
+				<p class="muted">{entries.length} in the index</p>
+			</div>
+			<RfcList entries={entries} />
+		</div>
+	</section>
+</Site>

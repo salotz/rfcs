@@ -1,0 +1,27 @@
+# Astro / Node
+dist/
+.astro/
+node_modules/
+npm-debug.log*
+
+# PRJX-style host-local tree (npm cache lives here)
+.local/
+
+# mise machine-local overrides
+.mise.local.toml
+mise.local.toml
+mise.*.local.toml
+
+# pitchfork machine-local overlays
+pitchfork.local.toml
+.config/pitchfork.local.toml
+
+# env
+.env
+.env.production
+
+# OS / editor
+.DS_Store
+*~
+\#*\#
+.\#*

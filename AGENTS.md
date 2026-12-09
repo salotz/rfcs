@@ -12,3 +12,7 @@ Agents should perform requested work processes which are documented in
 As an editor or agent making changes, follow the checklist in
 [contributing/editing.md](contributing/editing.md) (link validation,
 metadata completeness, spelling/grammar, and index updates).
+
+The Astro catalog mockup is [website/](website/).
+Run its tooling from that directory (`mise run build`).
+Do not copy RFC markdown into `website/src/`.

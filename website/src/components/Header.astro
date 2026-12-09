@@ -1,0 +1,18 @@
+---
+import { LINKS, SITE_TITLE } from '../consts';
+
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+	<nav class="wrap">
+		<a class="brand" href="/">
+			<span class="brand-mark">RFC</span>
+			{SITE_TITLE}
+		</a>
+		<div class="nav-links">
+			<a href="/rfcs/" aria-current={path.startsWith('/rfcs/') ? 'page' : undefined}>Catalog</a>
+			<a href={LINKS.github}>GitHub</a>
+		</div>
+	</nav>
+</header>
